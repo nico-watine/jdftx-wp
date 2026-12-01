@@ -304,3 +304,53 @@ html:root {
   --container_padding_100_left: 0px;
   --container_padding_100_right: 0px;
 }
+
+.awb-post-meta {
+  border-radius: 12px !important;
+}
+.awb-post-meta a:hover {
+  color: #fff !important;
+  text-decoration-color: #5ac8fa !important;
+}
+
+.awb-breadcrumbs a {
+  text-decoration-color: #5ac8fa !important;
+}
+.awb-breadcrumbs a:hover {
+  color: #fff !important;
+}
+.awb-breadcrumbs .breadcrumb_last {
+  color: #fff !important;
+}
+
+.awb-pagination__preview {
+  overflow: hidden !important;
+}
+.awb-pagination__preview .awb-pagination__preview-title {
+  white-space: normal !important;
+}
+
+.awb-pagination__preview--position-bottom {
+  border-radius: 0 0 12px 12px !important;
+}
+
+.awb-pagination__preview--position-top {
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.awb-pagination__preview-media {
+  align-self: stretch;
+  aspect-ratio: 1/1;
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+}
+
+.awb-pagination__preview-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
