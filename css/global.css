@@ -260,3 +260,42 @@ a[href^=tel] {
   color: #000 !important;
   text-shadow: none !important;
 }
+
+/* Avada One migration: paragraph spacing outside the Content element. Paragraph Margin (Global Options > Typography) now spaces every paragraph; before, paragraphs outside post content (header, footer, off canvas, page title bar, post meta, comments...) had 1em above and below. This keeps that spacing. Delete it to use Paragraph Margin everywhere. */
+:where(p, .awb-text--flat):not(:where(.awb-content *)) {
+  --paragraph_margin-top: 1em;
+  --paragraph_margin-bottom: 1em;
+}
+
+/* Featured image frame and centered 4:3 crop */
+.jdf-blog-teasers .awb-post-card-image__wrapper {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.jdf-blog-teasers .awb-post-card-image__wrapper > a:first-child {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.jdf-blog-teasers .awb-post-card-image__wrapper > a:first-child > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Card border and rounded corners */
+.jdf-blog-teasers .awb-post-cards__item > .awb-column__wrapper {
+  border: 4px solid #fff !important;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Post title below the image */
+.jdf-blog-teasers .awb-post-cards__item > .awb-column__wrapper > h3 {
+  font-size: 24px !important;
+}
