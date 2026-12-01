@@ -299,3 +299,8 @@ a[href^=tel] {
 .jdf-blog-teasers .awb-post-cards__item > .awb-column__wrapper > h3 {
   font-size: 24px !important;
 }
+
+html:root {
+  --container_padding_100_left: 0px;
+  --container_padding_100_right: 0px;
+}
