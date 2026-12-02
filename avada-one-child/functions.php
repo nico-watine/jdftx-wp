@@ -85,3 +85,16 @@ function set_browser_theme_color() {
 	echo '<meta name="theme-color" content="#656B5C">';
 }
 add_action('wp_head', 'set_browser_theme_color', 1);
+
+// Remove rsd link
+remove_action('wp_head', 'rsd_link');
+
+// Remove RSS feed links
+remove_action('wp_head', 'feed_links', 2);
+remove_action('wp_head', 'feed_links_extra', 3);
+
+// Remove <link rel="https://api.w.org/" href="URL"> which is useful for API clients but not needed for JDF
+remove_action('wp_head', 'rest_output_link_wp_head');
+
+// Remove the WordPress shortlink for your page/post
+remove_action('wp_head', 'wp_shortlink_wp_head', 10, 0);
