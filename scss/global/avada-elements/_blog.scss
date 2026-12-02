@@ -34,4 +34,44 @@
 		font-size: 24px !important;
 	}
 }
-// END Global "Le Blog" Preview Banner Section ------------------
+// ------------------------------------------------
+
+// The mini tooltip popups that contain article title and feature-img when hovering over "< Previous" and "Next >"
+.awb-pagination__preview {
+	overflow: hidden !important;
+
+	.awb-pagination__preview-title {
+		// let long titles wrap lines rather than the default behavior of popup extending out of the viewport
+		white-space: normal !important;
+	}
+}
+
+// Popups at top of article
+.awb-pagination__preview--position-bottom {
+	border-radius: 0 0 12px 12px !important;
+}
+
+// Popups at end of article
+.awb-pagination__preview--position-top {
+	border-radius: 12px 12px 0 0!important;
+}
+
+// Standardize the mini preview feature img in the Popups and make them all square
+.awb-pagination__preview-media {
+	align-self: stretch;
+	aspect-ratio: 1 / 1;
+	flex-shrink: 0;
+	width: auto;
+	height: auto;
+	overflow: hidden;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border-radius: 0 !important;
+	}
+}
+// ------------------------------------------------
