@@ -1,34 +1,34 @@
 // Global Container - "Le Blog" banner section on non-blog pages
 // Displays latest 4 blog posts (2 on mobile)
-.jdf-blog-teasers .fusion-post-slideshow,
-.jdf-blog-teasers .fusion-image-wrapper {
-	// make <img> thumbnail of blog card a 4:3 ratio so can use equal heights
-	aspect-ratio: 4 / 3;
-	overflow: hidden;
-}
+// .jdf-blog-teasers .fusion-post-slideshow,
+// .jdf-blog-teasers .fusion-image-wrapper {
+// 	// make <img> thumbnail of blog card a 4:3 ratio so can use equal heights
+// 	aspect-ratio: 4 / 3;
+// 	overflow: hidden;
+// }
 
-.jdf-blog-teasers {
-	.fusion-post-wrapper {
-		// styling the article card
-		border-radius: 20px;
-		overflow: hidden;
-		border: 4px solid #fff !important;
+// .jdf-blog-teasers {
+// 	.fusion-post-wrapper {
+// 		// styling the article card
+// 		border-radius: 20px;
+// 		overflow: hidden;
+// 		border: 4px solid #fff !important;
 
-		h3 {
-			// specifying card heading size
-			font-size: 24px !important;
-		}
-	}
+// 		h3 {
+// 			// specifying card heading size
+// 			font-size: 24px !important;
+// 		}
+// 	}
 
-	img {
-		// <img> rules to comply with forcing card feature <img> to be 4:3
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-		display: block;
-	}
-}
+// 	img {
+// 		// <img> rules to comply with forcing card feature <img> to be 4:3
+// 		width: 100%;
+// 		height: 100%;
+// 		object-fit: cover;
+// 		object-position: center;
+// 		display: block;
+// 	}
+// }
 // ------------------------------------------------
 
 
