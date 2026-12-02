@@ -65,7 +65,7 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 
 	return str_replace( '/' . $base . '/', '/', $link );
 }, 10, 2 );
-// --------------------------------------------------------------
+// END Yoast Location functions -----------------------------------
 
 
 // Remove "This site is optimized with Yoast"
