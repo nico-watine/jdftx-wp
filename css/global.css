@@ -97,6 +97,23 @@ nav.footer-menu .menu-item.current-menu-item a {
   border-radius: 16px;
 }
 
+.awb-post-meta {
+  border-radius: 12px !important;
+}
+.awb-post-meta a:hover {
+  text-decoration-color: #5ac8fa !important;
+}
+
+.awb-breadcrumbs a {
+  text-decoration-color: #5ac8fa !important;
+}
+.awb-breadcrumbs a:hover {
+  color: #fff !important;
+}
+.awb-breadcrumbs .breadcrumb_last {
+  color: #fff !important;
+}
+
 input,
 textarea {
   color: #0a0a0a !important;
@@ -266,21 +283,4 @@ a[href^=tel] {
 html:root {
   --container_padding_100_left: 0px;
   --container_padding_100_right: 0px;
-}
-
-.awb-post-meta {
-  border-radius: 12px !important;
-}
-.awb-post-meta a:hover {
-  text-decoration-color: #5ac8fa !important;
-}
-
-.awb-breadcrumbs a {
-  text-decoration-color: #5ac8fa !important;
-}
-.awb-breadcrumbs a:hover {
-  color: #fff !important;
-}
-.awb-breadcrumbs .breadcrumb_last {
-  color: #fff !important;
 }
