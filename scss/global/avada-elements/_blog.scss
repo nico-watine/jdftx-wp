@@ -75,3 +75,11 @@
 	}
 }
 // ------------------------------------------------
+
+// Automatically give ALL <img> in every Le Blog article a border-radius of 16px
+.post.type-post {
+	img {
+		border-radius: $globalradius; // 16px
+	}
+}
+// ------------------------------------------------

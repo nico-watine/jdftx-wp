@@ -93,6 +93,10 @@ nav.footer-menu .menu-item.current-menu-item a {
   border-radius: 0 !important;
 }
 
+.post.type-post img {
+  border-radius: 16px;
+}
+
 input,
 textarea {
   color: #0a0a0a !important;
@@ -279,8 +283,4 @@ html:root {
 }
 .awb-breadcrumbs .breadcrumb_last {
   color: #fff !important;
-}
-
-.post.type-post img {
-  border-radius: 16px;
 }
