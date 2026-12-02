@@ -94,6 +94,12 @@ html:root {
 	}
 
 // ------------------------------------------------
+.post.type-post {
+	img {
+border-radius: $globalradius;
+	}
+}
+
 
 .awb-pagination__preview-media {
     align-self: stretch;
@@ -110,4 +116,7 @@ html:root {
     height: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    border-radius: 0 !important;
 }
+
+

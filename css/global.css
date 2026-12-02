@@ -337,6 +337,10 @@ html:root {
   border-radius: 12px 12px 0 0 !important;
 }
 
+.post.type-post img {
+  border-radius: 16px;
+}
+
 .awb-pagination__preview-media {
   align-self: stretch;
   aspect-ratio: 1/1;
@@ -352,4 +356,5 @@ html:root {
   height: 100%;
   aspect-ratio: 1/1;
   object-fit: cover;
+  border-radius: 0 !important;
 }
