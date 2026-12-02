@@ -56,48 +56,7 @@ nav.footer-menu .menu-item.current-menu-item a {
   display: block;
 }
 
-.fusion-body .fusion-meta-tb {
-  border-radius: 12px !important;
-}
-.fusion-body .fusion-meta-tb a:hover {
-  color: #fff !important;
-  text-decoration-color: #5ac8fa !important;
-}
-
-.layout-preview .fusion-pagination-preview-wrapper {
-  overflow: hidden !important;
-}
-.layout-preview .fusion-pagination-preview-wrapper .fusion-item-title {
-  white-space: normal !important;
-}
-
-.layout-preview.position-bottom .fusion-pagination-preview-wrapper {
-  border-radius: 0 0 12px 12px !important;
-}
-
-.layout-preview.position-top .fusion-pagination-preview-wrapper {
-  border-radius: 12px 12px 0 0 !important;
-}
-
-.fusion-page-title-bar .fusion-breadcrumbs a {
-  text-decoration-color: #5ac8fa !important;
-}
-.fusion-page-title-bar .fusion-breadcrumbs a:hover {
-  color: #fff !important;
-}
-.fusion-page-title-bar .fusion-breadcrumbs .breadcrumb_last {
-  color: #fff !important;
-}
-
-.fusion-recent-posts .flexslider .slides {
-  border-radius: 12px;
-}
-
 .fusion-post-medium .flexslider .slides {
-  border-radius: 16px !important;
-}
-
-.single-post .post .fusion-imageframe {
   border-radius: 16px !important;
 }
 
