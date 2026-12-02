@@ -35,12 +35,12 @@ function avada_one_child_lang_setup() {
 add_action( 'after_setup_theme', 'avada_one_child_lang_setup' );
 
 // -------------------------------------------------------------
-// Begin custom functions.php additons:
+// Begin custom functions.php additons:								|
 // -------------------------------------------------------------
 
-/**
- * Yoast Location slugs that replace the original WordPress pages.
- */
+// --------------------------------------------------------------
+// Yoast Location slugs that replace the original WordPress pages
+// --------------------------------------------------------------
 function jdf_root_location_slugs() {
 	return [ 'houston-shop', 'jardin-de-france-round-top' ];
 }
@@ -65,3 +65,23 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 
 	return str_replace( '/' . $base . '/', '/', $link );
 }, 10, 2 );
+// --------------------------------------------------------------
+
+
+// Remove "This site is optimized with Yoast"
+add_filter( 'wpseo_debug_markers', '__return_false' );
+
+// Remove <meta name="generator" content="WordPress 6.4.2" />
+remove_action('wp_head', 'wp_generator');
+
+// Add the new expanded viewport meta tag
+function modify_viewport_meta_tag() {
+	echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
+}
+add_action('wp_head', 'modify_viewport_meta_tag', 1);
+
+// Set the browser theme-color
+function set_browser_theme_color() {
+	echo '<meta name="theme-color" content="#656B5C">';
+}
+add_action('wp_head', 'set_browser_theme_color', 1);
