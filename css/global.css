@@ -34,10 +34,6 @@ nav.footer-menu .menu-item.current-menu-item a {
   text-underline-offset: initial !important;
 }
 
-.fusion-post-medium .flexslider .slides {
-  border-radius: 16px !important;
-}
-
 input,
 textarea {
   color: #0a0a0a !important;
