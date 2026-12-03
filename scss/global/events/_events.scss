@@ -23,23 +23,6 @@
 	border-radius: $globalradius*.5 !important;
 }
 
-// Sidebar (on right) on single event page that contains Details/Organizers,etc
-.single-tribe_events main .sidebar {
-	border-radius: $globalradius !important;
-
-	// "Details" / "Organizer" / "Venue" headings within the event page sidebar
-	.tribe-events-single-section-title {
-		color: $black !important;
-		border-radius: $globalradius*.5 !important;
-		background-color: $white !important;
-	}
-
-	// The text within the single event page sidebar
-	dl {
-		color: $white !important;
-	}
-}
-
 // Main "Add to Calendar" button on single event page
 // Main "Subscribe to Calendar" button on event listings page
 .tribe-common-c-btn-border.tribe-events-c-subscribe-dropdown__button {
