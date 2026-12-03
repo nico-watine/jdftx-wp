@@ -31,14 +31,6 @@
       "oAP" : "\/.gitignore",
       "oF" : 0
     },
-    "\/art-and-provenance-of-anduze-pottery.html" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/art-and-provenance-of-anduze-pottery.html",
-      "oF" : 0
-    },
     "\/avada-child-theme\/functions.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -145,20 +137,12 @@
       "oF" : 1,
       "pg" : 0
     },
-    "\/functions.php" : {
+    "\/functions-extra.php" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 0,
-      "oAP" : "\/functions.php",
-      "oF" : 0
-    },
-    "\/prose.html" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/prose.html",
+      "oAP" : "\/functions-extra.php",
       "oF" : 0
     },
     "\/scss\/_var.scss" : {
@@ -261,36 +245,6 @@
       "ma" : 0,
       "oA" : 1,
       "oAP" : "\/css\/_comments.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0,
-      "sct" : 0
-    },
-    "\/scss\/global\/avada-elements\/_gallery.scss" : {
-      "aP" : 0,
-      "bl" : 0,
-      "co" : 0,
-      "dP" : 10,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/css\/_gallery.css",
-      "oF" : 0,
-      "oS" : 0,
-      "pg" : 0,
-      "sct" : 0
-    },
-    "\/scss\/global\/avada-elements\/_lightbox.scss" : {
-      "aP" : 0,
-      "bl" : 0,
-      "co" : 0,
-      "dP" : 10,
-      "ec" : 1,
-      "ft" : 4,
-      "ma" : 0,
-      "oA" : 1,
-      "oAP" : "\/css\/_lightbox.css",
       "oF" : 0,
       "oS" : 0,
       "pg" : 0,
@@ -430,14 +384,6 @@
       "oS" : 0,
       "pg" : 0,
       "sct" : 0
-    },
-    "\/text-roughdrafting.html" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/text-roughdrafting.html",
-      "oF" : 0
     },
     "\/TODO" : {
       "cB" : 0,

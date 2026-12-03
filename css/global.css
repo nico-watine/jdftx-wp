@@ -141,18 +141,6 @@ textarea {
   border-radius: 8px !important;
 }
 
-.single-tribe_events main .sidebar {
-  border-radius: 16px !important;
-}
-.single-tribe_events main .sidebar .tribe-events-single-section-title {
-  color: #0a0a0a !important;
-  border-radius: 8px !important;
-  background-color: #fff !important;
-}
-.single-tribe_events main .sidebar dl {
-  color: #fff !important;
-}
-
 .tribe-common-c-btn-border.tribe-events-c-subscribe-dropdown__button {
   background: #4A6473 !important;
   border-radius: 12px !important;
@@ -183,33 +171,6 @@ a.tribe-events-gmap:hover {
   color: #5ac8fa !important;
 }
 
-#tribe-events-content #tribe-events-footer {
-  border-color: #656B5C !important;
-}
-
-.tribe-events-content {
-  hyphens: auto !important;
-}
-
-.tribe-events-event-meta {
-  color: #fff !important;
-  font-size: 18px !important;
-}
-.tribe-events-event-meta h4 {
-  font-size: 22px !important;
-}
-
-.single-tribe_events .tribe-events-schedule h3 {
-  white-space: unset !important;
-}
-
-.fusion-events-featured-image,
-.fusion-theme-sharing-box.fusion-sharing-box,
-.tribe-events-calendar-list__event-featured-image-link {
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-
 .tribe-events .tribe-events-calendar-list-nav {
   border-top: 4px solid #656B5C !important;
 }
@@ -222,6 +183,10 @@ a.tribe-events-gmap:hover {
 
 .tribe-events .tribe-events-calendar-list__event-row--featured .tribe-events-calendar-list__event-date-tag-datetime:after {
   width: 4px !important;
+}
+
+.single-tribe_events .tribe-events-schedule h3 {
+  white-space: unset !important;
 }
 
 .longWord,
