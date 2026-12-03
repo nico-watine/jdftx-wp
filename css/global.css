@@ -197,6 +197,10 @@ a.tribe-events-gmap:hover {
   border-radius: 16px !important;
 }
 
+.tribe-common img {
+  border-radius: 16px !important;
+}
+
 a[href^=tel] {
   color: inherit !important;
 }
