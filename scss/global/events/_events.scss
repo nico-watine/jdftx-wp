@@ -66,25 +66,25 @@ a.tribe-events-gmap {
 }
 
 // The thin border above and below the previous/next event links at the bottom of the event page
-#tribe-events-content #tribe-events-footer {
-	border-color: $darkolive !important;
-}
+// #tribe-events-content #tribe-events-footer {
+// 	border-color: $darkolive !important;
+// }
 
 // Allow all text on a single event page to break and wrap with hyphens (headings, links, and body text)
 // Specify this bc vanilla styling has event titles going straight offscreen on mobile and overflow:hidden is set on the <body>
-.tribe-events-content {
-	hyphens: auto !important;
-}
+// .tribe-events-content {
+// 	hyphens: auto !important;
+// }
 
 // Tweak text styles in events sidebar
-.tribe-events-event-meta {
-	color: #fff !important;
-	font-size: 18px !important;
+// .tribe-events-event-meta {
+// 	color: #fff !important;
+// 	font-size: 18px !important;
 
-	h4 {
-		font-size: 22px !important;
-	}
-}
+// 	h4 {
+// 		font-size: 22px !important;
+// 	}
+// }
 
 // Allow the event's date & time to break lines on mobile
 // Like with event titles, vanilla styles has it going offscreen
@@ -92,14 +92,14 @@ a.tribe-events-gmap {
 	white-space: unset !important;
 }
 // main feature image on an event page
-.fusion-events-featured-image,
-// the div at the end of an event page with the social sharing buttons
-.fusion-theme-sharing-box.fusion-sharing-box,
-// the feature image of an event on the main event listings page
-.tribe-events-calendar-list__event-featured-image-link {
-	border-radius: $globalradius !important;
-	overflow: hidden !important;
-}
+// .fusion-events-featured-image,
+// // the div at the end of an event page with the social sharing buttons
+// .fusion-theme-sharing-box.fusion-sharing-box,
+// // the feature image of an event on the main event listings page
+// .tribe-events-calendar-list__event-featured-image-link {
+// 	border-radius: $globalradius !important;
+// 	overflow: hidden !important;
+// }
 
 // The div with "Previous/Next Events" at the bottom of the main events listing page
 .tribe-events .tribe-events-calendar-list-nav {
