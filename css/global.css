@@ -171,10 +171,6 @@ a.tribe-events-gmap:hover {
   color: #5ac8fa !important;
 }
 
-.tribe-events .tribe-events-calendar-list-nav {
-  border-top: 4px solid #656B5C !important;
-}
-
 .tribe-events .tribe-events-calendar-list__month-separator:after {
   height: 4px !important;
   border-radius: 4px !important;
@@ -194,6 +190,11 @@ a.tribe-events-gmap:hover {
   overflow-wrap: break-word;
   word-break: break-word;
   hyphens: auto;
+}
+
+.awb-events-archive .tribe-events-header__messages .tribe-events-c-messages__message {
+  color: #fff !important;
+  border-radius: 16px !important;
 }
 
 a[href^=tel] {

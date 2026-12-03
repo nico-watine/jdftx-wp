@@ -66,9 +66,9 @@ a.tribe-events-gmap {
 }
 
 // The div with "Previous/Next Events" at the bottom of the main events listing page
-.tribe-events .tribe-events-calendar-list-nav {
-	border-top: 4px solid $darkolive !important;
-}
+// .tribe-events .tribe-events-calendar-list-nav {
+// 	border-top: 4px solid $darkolive !important;
+// }
 
 // The separator of a new month on the main events listing page
 .tribe-events .tribe-events-calendar-list__month-separator:after {
@@ -93,6 +93,11 @@ a.tribe-events-gmap {
 	overflow-wrap: break-word;
 	word-break: break-word;
 	hyphens: auto;
+}
+
+.awb-events-archive .tribe-events-header__messages .tribe-events-c-messages__message {
+	color: #fff !important;
+	border-radius: $globalradius !important;
 }
 
 // The thin border above and below the previous/next event links at the bottom of the event page
