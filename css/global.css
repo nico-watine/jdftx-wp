@@ -261,12 +261,6 @@ a[href^=tel] {
   text-shadow: none !important;
 }
 
-/* Avada One migration: paragraph spacing outside the Content element. Paragraph Margin (Global Options > Typography) now spaces every paragraph; before, paragraphs outside post content (header, footer, off canvas, page title bar, post meta, comments...) had 1em above and below. This keeps that spacing. Delete it to use Paragraph Margin everywhere. */
-:where(p, .awb-text--flat):not(:where(.awb-content *)) {
-  --paragraph_margin-top: 1em;
-  --paragraph_margin-bottom: 1em;
-}
-
 html:root {
   --container_padding_100_left: 0px;
   --container_padding_100_right: 0px;
