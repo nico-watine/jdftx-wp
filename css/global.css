@@ -171,10 +171,6 @@ a.tribe-events-gmap:hover {
   color: #5ac8fa !important;
 }
 
-.single-tribe_events .tribe-events-schedule h3 {
-  white-space: unset !important;
-}
-
 .tribe-events .tribe-events-calendar-list-nav {
   border-top: 4px solid #656B5C !important;
 }
@@ -187,6 +183,10 @@ a.tribe-events-gmap:hover {
 
 .tribe-events .tribe-events-calendar-list__event-row--featured .tribe-events-calendar-list__event-date-tag-datetime:after {
   width: 4px !important;
+}
+
+.single-tribe_events .tribe-events-schedule h3 {
+  white-space: unset !important;
 }
 
 .longWord,

@@ -65,6 +65,36 @@ a.tribe-events-gmap {
 	}
 }
 
+// The div with "Previous/Next Events" at the bottom of the main events listing page
+.tribe-events .tribe-events-calendar-list-nav {
+	border-top: 4px solid $darkolive !important;
+}
+
+// The separator of a new month on the main events listing page
+.tribe-events .tribe-events-calendar-list__month-separator:after {
+	height: 4px !important;
+	border-radius: 4px !important;
+	background-color: $darkolive !important;
+}
+
+// The vertical blue line next to a featured event on the main events listing page
+.tribe-events .tribe-events-calendar-list__event-row--featured .tribe-events-calendar-list__event-date-tag-datetime:after {
+	width: 4px !important;
+}
+
+// Allow the event's date & time to break lines on mobile
+// Like with event titles, vanilla styles has it going offscreen
+.single-tribe_events .tribe-events-schedule h3 {
+	white-space: unset !important;
+}
+
+.longWord,
+.longWord * {
+	overflow-wrap: break-word;
+	word-break: break-word;
+	hyphens: auto;
+}
+
 // The thin border above and below the previous/next event links at the bottom of the event page
 // #tribe-events-content #tribe-events-footer {
 // 	border-color: $darkolive !important;
@@ -86,11 +116,6 @@ a.tribe-events-gmap {
 // 	}
 // }
 
-// Allow the event's date & time to break lines on mobile
-// Like with event titles, vanilla styles has it going offscreen
-.single-tribe_events .tribe-events-schedule h3 {
-	white-space: unset !important;
-}
 // main feature image on an event page
 // .fusion-events-featured-image,
 // // the div at the end of an event page with the social sharing buttons
@@ -100,27 +125,3 @@ a.tribe-events-gmap {
 // 	border-radius: $globalradius !important;
 // 	overflow: hidden !important;
 // }
-
-// The div with "Previous/Next Events" at the bottom of the main events listing page
-.tribe-events .tribe-events-calendar-list-nav {
-	border-top: 4px solid $darkolive !important;
-}
-
-// The separator of a new month on the main events listing page
-.tribe-events .tribe-events-calendar-list__month-separator:after {
-	height: 4px !important;
-	border-radius: 4px !important;
-	background-color: $darkolive !important;
-}
-
-// The vertical blue line next to a featured event on the main events listing page
-.tribe-events .tribe-events-calendar-list__event-row--featured .tribe-events-calendar-list__event-date-tag-datetime:after {
-	width: 4px !important;
-}
-
-.longWord,
-.longWord * {
-	overflow-wrap: break-word;
-	word-break: break-word;
-	hyphens: auto;
-}
