@@ -8,12 +8,12 @@
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
 
-	> a:first-child {
+	 > a:first-child {
 		position: absolute;
 		inset: 0;
 		display: block;
 
-		> img {
+		 > img {
 			display: block;
 			width: 100%;
 			height: 100%;
@@ -30,7 +30,7 @@
 	overflow: hidden;
 
 	// Post title below the image
-	> h3 {
+	 > h3 {
 		font-size: 24px !important;
 	}
 }
@@ -112,3 +112,25 @@
 	}
 }
 // ------------------------------------------------
+
+// Blog Roll - Pagination Button Styles
+.awb-pager__current {
+	background-color: $darkolive !important;
+	border-color: $darkolive !important;
+}
+
+.awb-pager__link {
+	border-color: $linkblue !important;
+
+	&:hover {
+		background-color: $linkblue !important;
+		color: $white !important;
+		border-color: $white !important;
+	}
+}
+
+// < Previous / Next >
+.awb-pager__link--prev,
+.awb-pager__link--next {
+	padding: 4px !important;
+}

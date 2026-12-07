@@ -114,6 +114,25 @@ nav.footer-menu .menu-item.current-menu-item a {
   color: #fff !important;
 }
 
+.awb-pager__current {
+  background-color: #656B5C !important;
+  border-color: #656B5C !important;
+}
+
+.awb-pager__link {
+  border-color: #1779ba !important;
+}
+.awb-pager__link:hover {
+  background-color: #1779ba !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+.awb-pager__link--prev,
+.awb-pager__link--next {
+  padding: 4px !important;
+}
+
 input,
 textarea {
   color: #0a0a0a !important;
