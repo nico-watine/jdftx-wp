@@ -137,20 +137,18 @@
       "oF" : 1,
       "pg" : 0
     },
+    "\/docs" : {
+      "ft" : 65536,
+      "oA" : 1,
+      "oAP" : "\/docs",
+      "oF" : 0
+    },
     "\/functions-extra.php" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 0,
       "oAP" : "\/functions-extra.php",
-      "oF" : 0
-    },
-    "\/jdf-utm-generator.html" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 0,
-      "oAP" : "\/jdf-utm-generator.html",
       "oF" : 0
     },
     "\/scss\/_var.scss" : {
@@ -1980,7 +1978,7 @@
     ],
     "rollupTreeshakingEnabled" : 1,
     "rollupTreeshakingModuleSideEffects" : 1,
-    "skippedFoldersString" : "_cache,node_modules,\/blog-drafts,logs,\/storage\/framework\/sessions,.idea,\/_ignores,cache,_logs,log",
+    "skippedFoldersString" : "\/storage\/framework\/sessions,cache,_logs,\/docs,\/_ignores,log,\/blog-drafts,_cache,.idea,node_modules,logs",
     "sourceFolderName" : "source",
     "susyVersion" : 3,
     "tsAllowSyntheticDefaultImports" : 0,
