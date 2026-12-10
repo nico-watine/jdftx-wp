@@ -5,7 +5,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 type Campaign = { id: string; name: string; notes: string; status: "current" | "archived"; updatedAt: string };
 type LinkRecord = { id: string; url: string; campaign: string; source: string; medium: string; createdAt: string };
 type HubData = { campaigns: Campaign[]; links: LinkRecord[]; notes: string; reference: string };
-const blank: HubData = { campaigns: [], links: [], notes: "", reference: "JDF UTM conventions\n\n• Use lowercase values.\n• Separate words with hyphens: holiday-gift-selection-2026.\n• Keep campaign names consistent across channels; use utm_content to identify the placement or button.\n• Use utm_source for the platform (instagram, tiktok, linktree, emailoctopus).\n• Use utm_medium for the channel (social, email).\n• EmailOctopus automatically adds utm_source=emailoctopus and utm_medium=email. It adds missing values only, so matching values can be included in your link.\n• For Linktree use source=linktree and medium=social; use content to distinguish buttons.\n• Keep campaign names descriptive and reusable in GA4 reports." };
+const inStoreReference = "In-store initiative: in-store-discovery (evergreen; do not add a year suffix).\n• Source is the physical shop location: houston-shop or round-top.\n• Medium identifies the physical-to-digital interaction technology: qr or nfc.\n• Campaign is the overarching customer engagement initiative: in-store-discovery.\n• Content identifies the individual display subject, such as bouillotte-table, faux-bois, or papier-d-armenie.\n• These source and medium values let GA4 and Jetpack Stats distinguish location and interaction method.\n\nGA4 channel grouping: The default channel group has no dedicated QR or NFC medium rule, so these custom mediums may appear as Unassigned unless another rule matches. In a custom channel group, create a channel named Physical / Offline with a Medium condition matching ^(qr|nfc)$ to group both interaction types. See https://support.google.com/analytics/answer/13051316 for custom channel groups.";
+const baseReference = "JDF UTM conventions\n\n• Use lowercase values.\n• Separate words with hyphens: holiday-gift-selection-2026.\n• Keep campaign names consistent across channels; use utm_content to identify the placement or button.\n• Use utm_source for the platform (instagram, tiktok, linktree, emailoctopus).\n• Use utm_medium for the channel (social, email).\n• EmailOctopus automatically adds utm_source=emailoctopus and utm_medium=email. It adds missing values only, so matching values can be included in your link.\n• For Linktree use source=linktree and medium=social; use content to distinguish buttons.\n• Keep campaign names descriptive and reusable in GA4 reports.";
+const blank: HubData = { campaigns: [], links: [], notes: "", reference: `${baseReference}\n\n${inStoreReference}` };
+function upgradeReference(text: string) { return text.includes("In-store initiative:") ? text : `${text.trim()}\n\n${inStoreReference}`; }
 const nav = ["UTM Generator", "Campaign Manager", "Link History", "Marketing Notes", "UTM Reference"] as const;
 type Section = (typeof nav)[number];
 
@@ -34,12 +37,12 @@ export default function Home() {
       catch { setMessage("Could not save. Your latest edits remain in this tab; try again when connected."); }
     }, 250);
   }, []);
-  useEffect(() => { (async () => { try { const r = await fetch("/api/state", { cache: "no-store" }); if (r.ok) { const d = await r.json(); setData({ ...blank, ...d, reference: d.reference || blank.reference }); } else setMessage("Sign in to access your private Marketing Hub."); } catch { setMessage("Could not connect to your saved data."); } finally { setReady(true); } })(); }, []);
+  useEffect(() => { (async () => { try { const r = await fetch("/api/state", { cache: "no-store" }); if (r.ok) { const d = await r.json(); const loaded = { ...blank, ...d, reference: upgradeReference(d.reference || baseReference) }; setData(loaded); if (loaded.reference !== d.reference) await fetch("/api/state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(loaded) }); } else setMessage("Sign in to access your private Marketing Hub."); } catch { setMessage("Could not connect to your saved data."); } finally { setReady(true); } })(); }, []);
   useEffect(() => {
     const listener = (event: MessageEvent) => {
-      if (event.source !== frame.current?.contentWindow || !event.data || event.data.type !== "jdf-link-generated") return;
-      const item: LinkRecord = { id: id(), url: event.data.url, campaign: event.data.campaign || "", source: event.data.source || "", medium: event.data.medium || "", createdAt: new Date().toISOString() };
-      persist({ ...data, links: [item, ...data.links] });
+      if (event.source !== frame.current?.contentWindow || !event.data || !["jdf-link-generated", "jdf-links-generated"].includes(event.data.type)) return;
+      const items = (event.data.links || [event.data]).map((link: Omit<LinkRecord, "id" | "createdAt">) => ({ ...link, id: id(), createdAt: new Date().toISOString() } as LinkRecord));
+      persist({ ...data, links: [...items, ...data.links] });
     };
     window.addEventListener("message", listener); return () => window.removeEventListener("message", listener);
   }, [data, persist]);
