@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="A private campaign link builder for Jardin de France.">
+  <title>Jardin de France — Campaign Link Builder</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --surface: #fffefa;
+      --ink: #26343b;
+      --muted: #68767a;
+      --line: #d9ded8;
+      --green: #31534d;
+      --green-dark: #263f3a;
+      --blue: #667d87;
+      --accent: #b16f4d;
+      --soft: #edf1ec;
+      --error: #9b3d37;
+      --shadow: 0 18px 48px rgba(35, 51, 47, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 52px; }
+    .brandbar { display: flex; align-items: center; gap: 13px; margin-bottom: 36px; }
+    .mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #aebbb2; border-radius: 50%; color: var(--green); font: 20px Georgia, serif; }
+    .brandname { font: 600 15px Georgia, "Times New Roman", serif; letter-spacing: .12em; text-transform: uppercase; }
+    .brandtag { margin-top: 1px; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+    .intro { margin-bottom: 27px; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font: 500 clamp(32px, 5vw, 46px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .intro p:last-child { max-width: 650px; margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(310px, .8fr); gap: 20px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .form-card { padding: clamp(20px, 3vw, 30px); }
+    .card-head { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 21px; }
+    .card h2 { margin: 0; font: 500 22px Georgia, "Times New Roman", serif; }
+    .step { color: var(--muted); font-size: 13px; }
+    .field { margin-bottom: 18px; }
+    label, .field-label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 650; }
+    .hint { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #cbd4cf; border-radius: 9px; background: #fff; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s; }
+    input::placeholder { color: #9aa5a2; }
+    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(49, 83, 77, .14); }
+    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 1px 0 18px; }
+    .preset { min-height: 42px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; transition: .15s ease; }
+    .preset:hover { border-color: var(--green); }
+    .preset[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff; }
+    .email-note { display: none; padding: 12px 14px; margin: -3px 0 18px; border-left: 3px solid var(--blue); border-radius: 4px 8px 8px 4px; background: #f0f4f4; color: #40565d; font-size: 13px; }
+    .email-note.visible { display: block; }
+    .email-note strong { color: var(--ink); }
+    .grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .divider { height: 1px; margin: 23px 0 19px; background: var(--line); }
+    .optional { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .primary, .secondary { min-height: 48px; padding: 11px 18px; border-radius: 9px; font-weight: 700; transition: transform .12s, background .15s; }
+    .primary { flex: 1 1 190px; border: 1px solid var(--green); background: var(--green); color: #fff; }
+    .primary:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .primary:disabled { cursor: not-allowed; opacity: .52; transform: none; }
+    .secondary { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .secondary:hover { border-color: var(--green); }
+    .preview-card { position: sticky; top: 20px; overflow: hidden; }
+    .preview-top { padding: 22px 23px 17px; border-bottom: 1px solid var(--line); background: #fbfaf6; }
+    .preview-top h2 { margin-bottom: 4px; }
+    .preview-top p { margin: 0; color: var(--muted); font-size: 13px; }
+    .preview-body { padding: 21px 23px 24px; }
+    .preview-label { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .url-output { min-height: 130px; overflow-wrap: anywhere; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #344d50; font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .url-output.empty { color: #899693; font-family: inherit; font-size: 14px; }
+    .copy-btn { width: 100%; margin-top: 12px; }
+    .message { min-height: 21px; margin: 8px 0 0; color: var(--green); font-size: 13px; }
+    .message.error { color: var(--error); }
+    .tracking-note { padding: 14px; margin-top: 18px; border-radius: 9px; background: var(--soft); color: #52615d; font-size: 13px; }
+    .tracking-note strong { color: var(--ink); }
+    .tracking-note p { margin: 0; }
+    .tracking-note p + p { margin-top: 7px; }
+    .footer { margin: 23px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 760px) {
+      .page { width: min(680px, calc(100% - 28px)); padding-top: 24px; }
+      .brandbar { margin-bottom: 28px; }
+      .layout { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+    }
+    @media (max-width: 460px) {
+      .page { width: calc(100% - 22px); padding-top: 18px; }
+      .brandbar { margin-bottom: 24px; }
+      .form-card { padding: 18px 15px; border-radius: 14px; }
+      .preset-row { grid-template-columns: repeat(2, 1fr); }
+      .grid-two { grid-template-columns: 1fr; gap: 0; }
+      .preview-top, .preview-body { padding-left: 17px; padding-right: 17px; }
+      .url-output { min-height: 105px; font-size: 13px; }
+      .actions { flex-direction: column; }
+      .primary, .secondary { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brandbar" aria-label="Jardin de France">
+      <div class="mark" aria-hidden="true">J</div>
+      <div><div class="brandname">Jardin de France</div><div class="brandtag">L’esprit Français</div></div>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">Marketing tools</p>
+      <h1>Campaign link builder</h1>
+      <p>Create consistent tracking links for email and social campaigns. Your links are built in this browser and are not saved to an account.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-head"><h2 id="form-title">Build a tagged link</h2><span class="step">All fields stay editable</span></div>
+        <form id="utm-form" novalidate>
+          <div class="field">
+            <label for="destination">Destination URL <span aria-hidden="true">*</span></label>
+            <input id="destination" name="destination" type="url" inputmode="url" placeholder="https://jardindefrancetx.com/…" autocomplete="url" required>
+            <p class="hint">Paste the page you want people to visit. Existing query parameters are kept.</p>
+          </div>
+
+          <div class="field-label" id="preset-label">Start with a channel preset</div>
+          <div class="preset-row" role="group" aria-labelledby="preset-label">
+            <button class="preset" type="button" data-preset="emailoctopus" aria-pressed="true">EmailOctopus</button>
+            <button class="preset" type="button" data-preset="email" aria-pressed="false">Email · manual</button>
+            <button class="preset" type="button" data-preset="instagram" aria-pressed="false">Instagram</button>
+            <button class="preset" type="button" data-preset="tiktok" aria-pressed="false">TikTok</button>
+            <button class="preset" type="button" data-preset="linktree" aria-pressed="false">Linktree</button>
+            <button class="preset" type="button" data-preset="other" aria-pressed="false">Other</button>
+          </div>
+          <div class="email-note visible" id="email-note" role="note">
+            <strong>EmailOctopus tracking:</strong> its automatic GA tags use <code>utm_source=emailoctopus</code>, <code>utm_medium=email</code>, and the campaign name. It adds only missing parameters, so these matching tags can be used safely in your link.
+          </div>
+
+          <div class="grid-two">
+            <div class="field"><label for="source">Campaign source <span aria-hidden="true">*</span></label><input id="source" name="source" placeholder="emailoctopus" autocomplete="off" required><p class="hint">The platform or source.</p></div>
+            <div class="field"><label for="medium">Campaign medium <span aria-hidden="true">*</span></label><input id="medium" name="medium" placeholder="email" autocomplete="off" required><p class="hint">The marketing channel.</p></div>
+          </div>
+          <div class="field"><label for="campaign">Campaign name <span aria-hidden="true">*</span></label><input id="campaign" name="campaign" placeholder="holiday-gift-selection" autocomplete="off" required><p class="hint">Use a clear, consistent name. Lowercase words separated by hyphens work well.</p></div>
+
+          <div class="divider"></div>
+          <div class="field-label">Optional tracking details <span class="optional">(leave blank if unused)</span></div>
+          <div class="grid-two">
+            <div class="field"><label for="content">Content</label><input id="content" name="content" placeholder="hero-button" autocomplete="off"><p class="hint">Distinguish links in the same campaign.</p></div>
+            <div class="field"><label for="term">Term</label><input id="term" name="term" placeholder="optional" autocomplete="off"><p class="hint">Usually for paid search keywords.</p></div>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit">Generate tracking link</button>
+            <button class="secondary" id="reset" type="reset">Clear form</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card preview-card" aria-labelledby="preview-title">
+        <div class="preview-top"><h2 id="preview-title">Your link</h2><p>Review it, then copy it into your campaign.</p></div>
+        <div class="preview-body">
+          <p class="preview-label">Generated URL</p>
+          <div id="output" class="url-output empty" aria-live="polite" aria-atomic="true">Your tagged link will appear here.</div>
+          <button id="copy" class="primary copy-btn" type="button" disabled>Copy link</button>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+          <div class="tracking-note" id="note" aria-live="polite">
+            <p><strong id="note-title">For EmailOctopus:</strong> <span id="note-copy">source and medium are prefilled to match its automatic GA tracking.</span></p>
+            <p id="note-extra">If you switch email platforms, choose Email · manual and adjust the source if that platform uses different conventions.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="footer">Jardin de France · Private marketing utility</p>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('utm-form');
+      const destination = document.getElementById('destination');
+      const source = document.getElementById('source');
+      const medium = document.getElementById('medium');
+      const campaign = document.getElementById('campaign');
+      const content = document.getElementById('content');
+      const term = document.getElementById('term');
+      const output = document.getElementById('output');
+      const copyButton = document.getElementById('copy');
+      const message = document.getElementById('message');
+      const emailNote = document.getElementById('email-note');
+      const noteTitle = document.getElementById('note-title');
+      const noteCopy = document.getElementById('note-copy');
+      const noteExtra = document.getElementById('note-extra');
+      const presets = [...document.querySelectorAll('[data-preset]')];
+      let generatedUrl = '';
+      let copyTimer;
+
+      const values = {
+        emailoctopus: { source: 'emailoctopus', medium: 'email' },
+        email: { source: 'email', medium: 'email' },
+        instagram: { source: 'instagram', medium: 'social' },
+        tiktok: { source: 'tiktok', medium: 'social' },
+        linktree: { source: 'linktree', medium: 'social' },
+        other: { source: '', medium: '' }
+      };
+      const notes = {
+        emailoctopus: ['For EmailOctopus:', 'source and medium match its automatic GA tracking.', 'EmailOctopus fills in only missing UTM parameters, so your custom values take precedence.'],
+        email: ['For manual email links:', 'source and medium start as email / email.', 'If a future email platform adds its own UTMs, check its conventions before using both methods.'],
+        instagram: ['For Instagram:', 'source and medium start as instagram / social.', 'Use Content to distinguish links in the same campaign, such as a bio link, Story, or profile.'],
+        tiktok: ['For TikTok:', 'source and medium start as tiktok / social.', 'Use Content to distinguish links in the same campaign, such as profile or video.'],
+        linktree: ['For Linktree:', 'source and medium start as linktree / social.', 'Use Campaign for the promotion and Content to distinguish individual Linktree buttons.'],
+        other: ['For another source:', 'enter the source and medium values you want to report.', 'All fields remain editable, so you can adapt this preset to another platform.']
+      };
+
+      function clearMessage() {
+        message.textContent = '';
+        message.classList.remove('error');
+      }
+      function setMessage(text, error = false) {
+        message.textContent = text;
+        message.classList.toggle('error', error);
+      }
+      function showError(text) {
+        generatedUrl = '';
+        output.textContent = 'Your tagged link will appear here.';
+        output.classList.add('empty');
+        copyButton.disabled = true;
+        setMessage(text, true);
+      }
+      function makeUrl() {
+        const raw = destination.value.trim();
+        if (!raw) { showError('Enter a destination URL to generate your link.'); return; }
+        let url;
+        try { url = new URL(raw); } catch { showError('Enter a complete URL, including https://.'); return; }
+        if (!['http:', 'https:'].includes(url.protocol)) { showError('Use a web address that begins with https:// or http://.'); return; }
+        const missing = [source, medium, campaign].find(field => !field.value.trim());
+        if (missing) { showError('Fill in source, medium, and campaign name.'); missing.focus(); return; }
+        const tags = {
+          utm_source: source.value.trim(),
+          utm_medium: medium.value.trim(),
+          utm_campaign: campaign.value.trim(),
+          utm_content: content.value.trim(),
+          utm_term: term.value.trim()
+        };
+        for (const [key, value] of Object.entries(tags)) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        generatedUrl = url.toString();
+        output.textContent = generatedUrl;
+        output.classList.remove('empty');
+        copyButton.disabled = false;
+        clearMessage();
+      }
+
+      presets.forEach(button => button.addEventListener('click', () => {
+        const preset = button.dataset.preset;
+        source.value = values[preset].source;
+        medium.value = values[preset].medium;
+        presets.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        emailNote.classList.toggle('visible', preset === 'emailoctopus');
+        noteTitle.textContent = notes[preset][0];
+        noteCopy.textContent = notes[preset][1];
+        noteExtra.textContent = notes[preset][2];
+        if (generatedUrl) makeUrl();
+      }));
+
+      form.addEventListener('submit', event => { event.preventDefault(); makeUrl(); });
+      form.addEventListener('input', event => {
+        if ([destination, source, medium, campaign, content, term].includes(event.target)) {
+          if (generatedUrl) makeUrl(); else clearMessage();
+        }
+      });
+      form.addEventListener('reset', () => {
+        window.setTimeout(() => {
+          source.value = 'emailoctopus';
+          medium.value = 'email';
+          presets.forEach((item, index) => item.setAttribute('aria-pressed', String(index === 0)));
+          emailNote.classList.add('visible');
+          noteTitle.textContent = notes.emailoctopus[0];
+          noteCopy.textContent = notes.emailoctopus[1];
+          noteExtra.textContent = notes.emailoctopus[2];
+          generatedUrl = '';
+          output.textContent = 'Your tagged link will appear here.';
+          output.classList.add('empty');
+          copyButton.disabled = true;
+          clearMessage();
+        }, 0);
+      });
+      copyButton.addEventListener('click', async () => {
+        if (!generatedUrl) return;
+        try {
+          await navigator.clipboard.writeText(generatedUrl);
+          setMessage('Link copied to clipboard.');
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(output);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          setMessage('Select the highlighted link and copy it.');
+        }
+        copyButton.textContent = 'Copied';
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => { copyButton.textContent = 'Copy link'; }, 1700);
+      });
+    })();
+  </script>
+</body>
+</html>
