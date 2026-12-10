@@ -34,7 +34,7 @@ export default function Home() {
       catch { setMessage("Could not save. Your latest edits remain in this tab; try again when connected."); }
     }, 250);
   }, []);
-  useEffect(() => { (async () => { try { const r = await fetch("/api/state", { cache: "no-store" }); if (r.ok) { const d = await r.json(); setData({ ...blank, ...d }); } else setMessage("Sign in to access your private Marketing Hub."); } catch { setMessage("Could not connect to your saved data."); } finally { setReady(true); } })(); }, []);
+  useEffect(() => { (async () => { try { const r = await fetch("/api/state", { cache: "no-store" }); if (r.ok) { const d = await r.json(); setData({ ...blank, ...d, reference: d.reference || blank.reference }); } else setMessage("Sign in to access your private Marketing Hub."); } catch { setMessage("Could not connect to your saved data."); } finally { setReady(true); } })(); }, []);
   useEffect(() => {
     const listener = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || !event.data || event.data.type !== "jdf-link-generated") return;
