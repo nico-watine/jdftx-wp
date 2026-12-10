@@ -27,7 +27,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button { cursor: pointer; }
     .page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 52px; }
     .brandbar { display: flex; align-items: center; gap: 13px; margin-bottom: 36px; }
@@ -50,6 +50,9 @@
     input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #cbd4cf; border-radius: 9px; background: #fff; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s; }
     input::placeholder { color: #9aa5a2; }
     input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(49, 83, 77, .14); }
+    select { width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #cbd4cf; border-radius: 9px; background: #fff; color: var(--ink); }
+    select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(49, 83, 77, .14); outline: none; }
+    [hidden] { display: none !important; }
     .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 1px 0 18px; }
     .preset { min-height: 42px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; transition: .15s ease; }
     .preset:hover { border-color: var(--green); }
@@ -76,6 +79,11 @@
     .url-output { min-height: 130px; overflow-wrap: anywhere; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #344d50; font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .url-output.empty { color: #899693; font-family: inherit; font-size: 14px; }
     .copy-btn { width: 100%; margin-top: 12px; }
+    .both-results { display: grid; gap: 13px; }
+    .paired-result { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .paired-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+    .paired-heading .secondary { min-height: 38px; padding: 7px 10px; font-size: 13px; }
+    .paired-result .url-output { min-height: 70px; font-size: 13px; }
     .message { min-height: 21px; margin: 8px 0 0; color: var(--green); font-size: 13px; }
     .message.error { color: var(--error); }
     .tracking-note { padding: 14px; margin-top: 18px; border-radius: 9px; background: var(--soft); color: #52615d; font-size: 13px; }
@@ -112,7 +120,7 @@
     <section class="intro">
       <p class="eyebrow">Marketing tools</p>
       <h1>Campaign link builder</h1>
-      <p>Create consistent tracking links for email and social campaigns. Your links are built in this browser and are not saved to an account.</p>
+      <p>Create consistent tracking links for email, social, and in-store campaigns. Generated links are saved to your private Marketing Hub.</p>
     </section>
 
     <div class="layout">
@@ -132,7 +140,14 @@
             <button class="preset" type="button" data-preset="instagram" aria-pressed="false">Instagram</button>
             <button class="preset" type="button" data-preset="tiktok" aria-pressed="false">TikTok</button>
             <button class="preset" type="button" data-preset="linktree" aria-pressed="false">Linktree</button>
+            <button class="preset" type="button" data-preset="store_qr" aria-pressed="false">In-Store · QR Code</button>
+            <button class="preset" type="button" data-preset="store_nfc" aria-pressed="false">In-Store · NFC Tap</button>
             <button class="preset" type="button" data-preset="other" aria-pressed="false">Other</button>
+          </div>
+          <div class="field" id="location-field" hidden>
+            <label for="location">Shop location</label>
+            <select id="location" name="location"><option value="houston-shop">Houston</option><option value="round-top">Round Top</option></select>
+            <p class="hint">The selected shop location fills Campaign source. You can still edit the source field below.</p>
           </div>
           <div class="email-note visible" id="email-note" role="note">
             <strong>EmailOctopus tracking:</strong> its automatic GA tags use <code>utm_source=emailoctopus</code>, <code>utm_medium=email</code>, and the campaign name. It adds only missing parameters, so these matching tags can be used safely in your link.
@@ -152,6 +167,7 @@
           </div>
           <div class="actions">
             <button class="primary" type="submit">Generate tracking link</button>
+            <button class="secondary" id="generate-both" type="button" hidden>Generate Both · QR + NFC</button>
             <button class="secondary" id="reset" type="reset">Clear form</button>
           </div>
         </form>
@@ -163,6 +179,10 @@
           <p class="preview-label">Generated URL</p>
           <div id="output" class="url-output empty" aria-live="polite" aria-atomic="true">Your tagged link will appear here.</div>
           <button id="copy" class="primary copy-btn" type="button" disabled>Copy link</button>
+          <div id="both-results" class="both-results" hidden>
+            <section class="paired-result"><div class="paired-heading"><strong>QR Code · utm_medium=qr</strong><button id="copy-qr" class="secondary" type="button">Copy QR URL</button></div><div id="output-qr" class="url-output" aria-live="polite"></div></section>
+            <section class="paired-result"><div class="paired-heading"><strong>NFC Tap · utm_medium=nfc</strong><button id="copy-nfc" class="secondary" type="button">Copy NFC URL</button></div><div id="output-nfc" class="url-output" aria-live="polite"></div></section>
+          </div>
           <p class="message" id="message" role="status" aria-live="polite"></p>
           <div class="tracking-note" id="note" aria-live="polite">
             <p><strong id="note-title">For EmailOctopus:</strong> <span id="note-copy">source and medium are prefilled to match its automatic GA tracking.</span></p>
@@ -182,6 +202,14 @@
       const campaign = document.getElementById('campaign');
       const content = document.getElementById('content');
       const term = document.getElementById('term');
+      const locationField = document.getElementById('location-field');
+      const locationSelect = document.getElementById('location');
+      const generateBothButton = document.getElementById('generate-both');
+      const bothResults = document.getElementById('both-results');
+      const qrOutput = document.getElementById('output-qr');
+      const nfcOutput = document.getElementById('output-nfc');
+      const qrCopyButton = document.getElementById('copy-qr');
+      const nfcCopyButton = document.getElementById('copy-nfc');
       const output = document.getElementById('output');
       const copyButton = document.getElementById('copy');
       const message = document.getElementById('message');
@@ -191,6 +219,9 @@
       const noteExtra = document.getElementById('note-extra');
       const presets = [...document.querySelectorAll('[data-preset]')];
       let generatedUrl = '';
+      let qrUrl = '';
+      let nfcUrl = '';
+      let activePreset = 'emailoctopus';
       let copyTimer;
 
       const values = {
@@ -199,6 +230,8 @@
         instagram: { source: 'instagram', medium: 'social' },
         tiktok: { source: 'tiktok', medium: 'social' },
         linktree: { source: 'linktree', medium: 'social' },
+        store_qr: { source: 'houston-shop', medium: 'qr', campaign: 'in-store-discovery' },
+        store_nfc: { source: 'houston-shop', medium: 'nfc', campaign: 'in-store-discovery' },
         other: { source: '', medium: '' }
       };
       const notes = {
@@ -207,8 +240,16 @@
         instagram: ['For Instagram:', 'source and medium start as instagram / social.', 'Use Content to distinguish links in the same campaign, such as a bio link, Story, or profile.'],
         tiktok: ['For TikTok:', 'source and medium start as tiktok / social.', 'Use Content to distinguish links in the same campaign, such as profile or video.'],
         linktree: ['For Linktree:', 'source and medium start as linktree / social.', 'Use Campaign for the promotion and Content to distinguish individual Linktree buttons.'],
+        store_qr: ['For in-store QR codes:', 'source is the selected shop location; medium is qr.', 'Use Campaign for the evergreen in-store-discovery initiative and Content for the display subject.'],
+        store_nfc: ['For in-store NFC taps:', 'source is the selected shop location; medium is nfc.', 'Use the same campaign and content as the QR version so both interaction methods can be compared.'],
         other: ['For another source:', 'enter the source and medium values you want to report.', 'All fields remain editable, so you can adapt this preset to another platform.']
       };
+
+      function clearPairedResults() {
+        bothResults.hidden = true;
+        output.style.display = '';
+        copyButton.style.display = '';
+      }
 
       function clearMessage() {
         message.textContent = '';
@@ -225,17 +266,17 @@
         copyButton.disabled = true;
         setMessage(text, true);
       }
-      function makeUrl() {
+      function makeUrl(mediumOverride = '') {
         const raw = destination.value.trim();
         if (!raw) { showError('Enter a destination URL to generate your link.'); return; }
         let url;
         try { url = new URL(raw); } catch { showError('Enter a complete URL, including https://.'); return; }
         if (!['http:', 'https:'].includes(url.protocol)) { showError('Use a web address that begins with https:// or http://.'); return; }
-        const missing = [source, medium, campaign].find(field => !field.value.trim());
+        const missing = [source, campaign, ...(mediumOverride ? [] : [medium])].find(field => !field.value.trim());
         if (missing) { showError('Fill in source, medium, and campaign name.'); missing.focus(); return; }
         const tags = {
           utm_source: source.value.trim(),
-          utm_medium: medium.value.trim(),
+          utm_medium: mediumOverride || medium.value.trim(),
           utm_campaign: campaign.value.trim(),
           utm_content: content.value.trim(),
           utm_term: term.value.trim()
@@ -245,16 +286,24 @@
           else url.searchParams.delete(key);
         }
         generatedUrl = url.toString();
+        clearPairedResults();
         output.textContent = generatedUrl;
         output.classList.remove('empty');
         copyButton.disabled = false;
         clearMessage();
+        return generatedUrl;
       }
 
       presets.forEach(button => button.addEventListener('click', () => {
         const preset = button.dataset.preset;
-        source.value = values[preset].source;
+        const wasStorePreset = activePreset.startsWith('store_');
+        activePreset = preset;
+        source.value = preset.startsWith('store_') ? locationSelect.value : values[preset].source;
         medium.value = values[preset].medium;
+        if (values[preset].campaign) campaign.value = values[preset].campaign;
+        if (preset.startsWith('store_')) { term.value = ''; if (!wasStorePreset) content.value = ''; }
+        locationField.hidden = !preset.startsWith('store_');
+        generateBothButton.hidden = !preset.startsWith('store_');
         presets.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         emailNote.classList.toggle('visible', preset === 'emailoctopus');
         noteTitle.textContent = notes[preset][0];
@@ -263,7 +312,30 @@
         if (generatedUrl) makeUrl();
       }));
 
-      form.addEventListener('submit', event => { event.preventDefault(); makeUrl(); });
+      locationSelect.addEventListener('change', () => {
+        source.value = locationSelect.value;
+        if (generatedUrl) makeUrl();
+      });
+
+      form.addEventListener('submit', event => { event.preventDefault(); makeUrl(); if (generatedUrl) window.parent.postMessage({ type: 'jdf-link-generated', url: generatedUrl, campaign: campaign.value.trim(), source: source.value.trim(), medium: medium.value.trim() }, '*'); });
+      generateBothButton.addEventListener('click', () => {
+        const savedMedium = medium.value;
+        qrUrl = makeUrl('qr') ? generatedUrl : '';
+        if (!qrUrl) return;
+        nfcUrl = makeUrl('nfc') ? generatedUrl : '';
+        if (!nfcUrl) return;
+        medium.value = savedMedium;
+        qrOutput.textContent = qrUrl;
+        nfcOutput.textContent = nfcUrl;
+        bothResults.hidden = false;
+        output.style.display = 'none';
+        copyButton.style.display = 'none';
+        setMessage('Both links generated. Copy each version for its display.');
+        window.parent.postMessage({ type: 'jdf-links-generated', links: [
+          { url: qrUrl, campaign: campaign.value.trim(), source: source.value.trim(), medium: 'qr' },
+          { url: nfcUrl, campaign: campaign.value.trim(), source: source.value.trim(), medium: 'nfc' }
+        ] }, '*');
+      });
       form.addEventListener('input', event => {
         if ([destination, source, medium, campaign, content, term].includes(event.target)) {
           if (generatedUrl) makeUrl(); else clearMessage();
@@ -273,6 +345,11 @@
         window.setTimeout(() => {
           source.value = 'emailoctopus';
           medium.value = 'email';
+          campaign.value = '';
+          locationSelect.value = 'houston-shop';
+          locationField.hidden = true;
+          generateBothButton.hidden = true;
+          activePreset = 'emailoctopus';
           presets.forEach((item, index) => item.setAttribute('aria-pressed', String(index === 0)));
           emailNote.classList.add('visible');
           noteTitle.textContent = notes.emailoctopus[0];
@@ -282,6 +359,9 @@
           output.textContent = 'Your tagged link will appear here.';
           output.classList.add('empty');
           copyButton.disabled = true;
+          clearPairedResults();
+          qrUrl = '';
+          nfcUrl = '';
           clearMessage();
         }, 0);
       });
@@ -302,6 +382,16 @@
         window.clearTimeout(copyTimer);
         copyTimer = window.setTimeout(() => { copyButton.textContent = 'Copy link'; }, 1700);
       });
+      async function copySpecific(url, button, label) {
+        if (!url) return;
+        try { await navigator.clipboard.writeText(url); setMessage(`${label} URL copied.`); }
+        catch { setMessage('Copy failed. Select the URL and copy it.'); }
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(() => { button.textContent = original; }, 1700);
+      }
+      qrCopyButton.addEventListener('click', () => copySpecific(qrUrl, qrCopyButton, 'QR'));
+      nfcCopyButton.addEventListener('click', () => copySpecific(nfcUrl, nfcCopyButton, 'NFC'));
     })();
   </script>
 </body>
